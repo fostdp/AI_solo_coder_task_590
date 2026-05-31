@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>碳纳米管力学拉伸模拟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>碳纳米管力学拉伸模拟</h1>
+      <p class="subtitle">Carbon Nanotube Tensile Simulation</p>
+    </header>
+
+    <div class="main-content">
+      <div class="canvas-container">
+        <canvas id="cntCanvas" width="800" height="500"></canvas>
+        <div class="canvas-overlay">
+          <div class="status" id="status">准备就绪</div>
+          <div class="defect-indicator" id="defectIndicator">
+            <span class="indicator-dot"></span>
+            <span id="defectText">无缺陷</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-group">
+          <h3>模拟参数</h3>
+          
+          <div class="control-item">
+            <label>
+              拉伸速度: <span id="strainRateValue">0.01</span> nm/ps
+            </label>
+            <input type="range" id="strainRate" min="0" max="0.05" step="0.001" value="0.01">
+          </div>
+
+          <div class="control-item">
+            <label>
+              温度: <span id="temperatureValue">300</span> K
+            </label>
+            <input type="range" id="temperature" min="100" max="6000" step="100" value="300">
+          </div>
+
+          <div class="control-item">
+            <label>碳纳米管类型</label>
+            <select id="cntType">
+              <option value="armchair">扶手椅型 (Armchair)</option>
+              <option value="zigzag">锯齿型 (Zigzag)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>实时数据</h3>
+          <div class="data-grid">
+            <div class="data-item">
+              <span class="label">应变 (Strain)</span>
+              <span class="value" id="strainValue">0.000</span>
+            </div>
+            <div class="data-item">
+              <span class="label">应力 (Stress)</span>
+              <span class="value" id="stressValue">0.00</span> GPa
+            </div>
+            <div class="data-item">
+              <span class="label">原子数</span>
+              <span class="value" id="atomCount">0</span>
+            </div>
+            <div class="data-item">
+              <span class="label">势能</span>
+              <span class="value" id="energyValue">0.00</span> eV
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>控制</h3>
+          <div class="button-group">
+            <button id="startBtn" class="btn btn-primary">开始拉伸</button>
+            <button id="pauseBtn" class="btn btn-secondary" disabled>暂停</button>
+            <button id="resetBtn" class="btn btn-warning">重置</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>应力-应变曲线</h3>
+          <canvas id="stressStrainCanvas" width="300" height="150"></canvas>
+        </div>
+
+        <div class="control-group">
+          <h3>历史记录</h3>
+          <div class="history-list" id="historyList">
+            <p class="empty-history">暂无模拟记录</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="advanced_mechanics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
